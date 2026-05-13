@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(circle at top, rgba(120, 0, 30, 0.35), transparent 35%),
+        linear-gradient(180deg, #09070b 0%, #14070d 45%, #050406 100%);
+      color: #f7e8e8;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      padding: 48px 28px;
+      border: 1px solid rgba(255, 190, 210, 0.22);
+      border-radius: 28px;
+      background: rgba(10, 5, 10, 0.56);
+      box-shadow: 0 0 60px rgba(120, 0, 30, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .small-text {
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: #d89aaa;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      font-weight: normal;
+      color: #fff2f4;
+      text-shadow: 0 0 25px rgba(255, 70, 120, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      line-height: 1.7;
+      color: #ead2d8;
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    .scroll-link {
+      display: inline-block;
+      color: #16080d;
+      background: #f4c4cf;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .scroll-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(244, 196, 207, 0.25);
+    }
+
+    main {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 70px 0;
+    }
+
+    section {
+      margin-bottom: 70px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: normal;
+      margin-bottom: 28px;
+      color: #ffe8ed;
+    }
+
+    .feeling-text,
+    .poem-card {
+      background: rgba(255, 230, 236, 0.06);
+      border: 1px solid rgba(255, 215, 225, 0.16);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .feeling-text p,
+    .poem-card p {
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: #f3dce2;
+      margin-bottom: 18px;
+    }
+
+    .feeling-text p:last-child,
+    .poem-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .poems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .poem-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poem-card::before {
+      content: "♥";
+      position: absolute;
+      right: 22px;
+      top: 14px;
+      color: rgba(255, 190, 210, 0.12);
+      font-size: 4rem;
+    }
+
+    .poem-card h3 {
+      font-size: 1.4rem;
+      font-weight: normal;
+      color: #ffd2dc;
+      margin-bottom: 18px;
+    }
+
+    .request {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 0;
+    }
+
+    .request-box {
+      width: min(760px, 100%);
+      padding: 44px 24px;
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+        rgba(12, 5, 10, 0.75);
+      border: 1px solid rgba(255, 210, 220, 0.22);
+      box-shadow: 0 0 80px rgba(160, 0, 50, 0.3);
+    }
+
+    .request-box h2 {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: normal;
+      color: #fff0f4;
+      margin-bottom: 20px;
+    }
+
+    .request-box p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #eacbd3;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .buttons {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1.15rem;
+      padding: 16px 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .yes {
+      color: #16070c;
+      background: #ffd4df;
+      box-shadow: 0 0 32px rgba(255, 120, 160, 0.35);
+    }
+
+    .yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 45px rgba(255, 140, 180, 0.55);
+    }
+
+    .no {
+      color: #f8dce3;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255, 210, 220, 0.18);
+    }
+
+    /* Brincadeira feita apenas com CSS: ao passar o mouse, o botão some */
+    .no:hover {
+      opacity: 0;
+      transform: scale(0.2) rotate(12deg);
+      pointer-events: none;
+    }
+
+    .happy-ending {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto 70px;
+      text-align: center;
+    }
+
+    .happy-box {
+      padding: 38px 24px;
+      border-radius: 28px;
+      background: rgba(255, 230, 236, 0.06);
+      border: 1px solid rgba(255, 215, 225, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .happy-box h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: normal;
+      color: #ffe8ed;
+      margin-bottom: 18px;
+    }
+
+    .happy-box p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #f3dce2;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 42px;
+      color: #b98a96;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 560px) {
+      .hero-content,
+      .feeling-text,
+      .poem-card,
+      .request-box {
+        padding: 26px 20px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: min(260px, 100%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="small-text">um site feito só para você</p>
+      <h1>Antes de qualquer resposta...</h1>
+      <p class="subtitle">
+        eu coloquei tudo aquilo que meu peito nunca conseguiu dizer direito.
+        Então deixei aqui meus poemas, meus sentimentos e uma surpresa escondida no fim.
+      </p>
+      <a class="scroll-link" href="#sentimentos">Começar</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sentimentos">
+      <h2 class="section-title">O que eu sinto</h2>
+      <div class="feeling-text">
+        <p>
+          Fiz esse site como forma de mostrar todos os sentimentos que eu tenho por você, alguns em poemas e outros em forma de texto, como este. Eu te conheci faz 1 ano mas não agi da forma que você esperava, te excluir e te adicionei algumas vezes, mas não porque eu queria ou porque não gostava de ti, mas sim por estar passando por um momento ruim junto com um bloqueio emocional. Mas quando você veio me procurar esse ano, eu já estava muito melhor e comecei a sentir algo que nunca senti antes por alguém, algo verdadeiro e que faz me sentir vivo. Sem perceber, você curou meu bloqueio emocional, quebrou barreiras que ninguém conseguia escalar, você ganhou um espaço no meu coração e quando me dei conta eu estava te amando, sim "amando", não é carência, não é ansia por algo momentaneo, é amor. Eu penso em você todos os dias, todas as horas, todos os minutos e em todos os segundos, você está presente nos meus pensamentos até nos piores momentos e também em meus sonhos, e confesso que sonhar com você é muito bom. Também gostaria de agradecer por ter te conhecido, você é uma pessoa maravilhosa, incrível e muito especial para mim, mesmo sem perceber me ajudou no momentos ruins ou quando estava precisando de alguém para conversar. Eu amo como você se esforça por mim, prestando atenção nas minhas histórias, me desejando bom dia e boa noite, perguntando sobre meu dia, se almocei, se jantei e se preocupando comigo. E eu também me preocupo contigo, eu quero apenas o melhor da vida para ti, eu desejo e coloco todas as minhas energias para que você esteja tendo um bom dia, que estaja bem e que se algum momento ruim aparecer, que consiga superar e se recuperar de qualquer dano. Enfim, isso não é tudo que eu queria falar, mas você vai entender tudo no final...
+        </p>
+
+        <p>
+          Eu não sei exatamente em qual momento você deixou de ser só alguém especial e começou a
+          ocupar um lugar tão bonito dentro de mim. Só sei que, desde então, muita coisa ganhou outro sentido.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Meus poemas para você <3 </h2>
+
+      <div class="poems-grid">
+        <article class="poem-card">
+          <h3>Poema I</h3>
+          <p>
+           Te amar mudou completamente o gosto da madrugada. <br />
+          As noites já não passam vazias como antes.<br />
+          <br />
+          Agora elas respiram devagar,<br />
+          arrastando sombras pelas paredes<br />
+enquanto eu penso em você por tempo demais.<br />
+<br />
+Existe alguma coisa no teu olhar<br />
+que desmonta tudo em mim sem esforço.<br />
+Não de forma violenta <br />
+pior.<br />
+De forma calma.<br />
+<br />
+Como se tua presença soubesse exatamente<br />
+onde tocar para me deixar vulnerável.<br />
+<br />
+E eu deixo.<br />
+<br />
+Porque há conforto em pertencer a alguém desse jeito.<br />
+Em sentir tua existência ocupando meus pensamentos<br />
+até não sobrar espaço para mais nada.<br />
+<br />
+Se o mundo terminasse hoje,<br />
+eu ainda consideraria essa vida suficiente<br />
+por ter encontrado você nela.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema II</h3>
+          <p>
+            Às vezes fico imaginando<br />
+quantas versões minhas morreram<br />
+até que eu me tornasse alguém capaz de te amar assim.<br />
+<br />
+Porque isso não parece simples paixão.<br />
+Parece fome antiga.<br />
+Daquelas que atravessam séculos<br />
+e continuam vivas.<br />
+
+Teu nome percorre minha mente<br />
+como vinho escuro derramado lentamente sobre veludo preto.<br />
+Elegante.<br />
+Perigoso.<br />
+Viciante.<br />
+<br />
+E eu aceitaria me perder nisso quantas vezes fosse necessário.<br />
+
+Porque amar você não parece erro.<br />
+Parece destino.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema III</h3>
+          <p>
+            Eu gosto do silêncio que existe entre nós.<br />
+Daqueles momentos em que ninguém fala nada<br />
+e ainda assim tudo parece íntimo demais.<br />
+<br />
+Te observar distraída,<br />
+sentir tua respiração perto da minha,<br />
+ver teus olhos perdidos em pensamentos que não conheço…<br />
+
+isso me destrói lentamente da forma mais bonita possível.<br />
+<br />
+Há uma vontade absurda dentro de mim<br />
+de decorar cada detalhe teu.<br />
+O som da tua voz cansada.<br />
+A maneira como teus dedos se movem.<br />
+Teus olhares rápidos quando acha que ninguém percebe.<br />
+<br />
+Porque algum dia,<br />
+quando o resto do mundo falhar,<br />
+essas lembranças ainda serão suficientes para me manter vivo.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema IV</h3>
+          <p>
+            Você entrou na minha vida<br />
+como a noite invade uma igreja abandonada.<br />
+<br />
+Sem pressa.<br />
+Sem pedir licença.<br />
+Tomando cada espaço vazio<br />
+até tudo carregar tua presença.<br />
+<br />
+E agora eu não consigo mais imaginar silêncio<br />
+sem pensar em você.<br />
+<br />
+Às vezes acho assustador<br />
+o quanto meu coração se acostumou contigo.<br />
+O quanto teu toque parece necessário.<br />
+O quanto tua ausência consegue deixar tudo frio.<br />
+<br />
+Mas talvez seja isso que torna algo eterno.<br />
+A incapacidade de voltar a ser o que era antes.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema V</h3>
+          <p>
+            Existe romantismo até na maneira como sinto ciúmes de você.<br />
+<br />
+Do vento que toca teu rosto antes de mim.<br />
+Das pessoas que escutam tua voz com frequência.<br />
+Das noites em que você dorme sem pensar em mim.<br />
+<br />
+Porque meu amor nunca foi pequeno.<br />
+Nunca foi delicado.<br />
+<br />
+Ele cresce em silêncio,<br />
+como raízes por baixo da terra,<br />
+até envolver tudo.<br />
+<br />
+E honestamente?<br />
+Eu gosto disso.<br />
+
+Gosto da ideia de amar alguém<br />
+com intensidade suficiente<br />
+para transformar a própria alma ao redor dela.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema VI</h3>
+          <p>
+           Se eu pudesse escolher um lugar para passar a eternidade,<br />
+seria naquele instante exato<br />
+em que você sorri sem perceber.<br />
+<br />
+Porque existe algo naquele momento<br />
+que faz o resto do universo parecer distante.<br />
+<br />
+Como se toda violência do mundo,<br />
+todo medo,<br />
+toda tristeza…<br />
+parassem por alguns segundos<br />
+só para observar você existir.<br />
+<br />
+E talvez seja exatamente aí<br />
+que eu tenha entendido<br />
+que já não existia retorno pra mim.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema VII</h3>
+          <p>
+           Te amar me tornou mais paciente com a escuridão.<br />
+<br />
+Antes ela parecia vazia.<br />
+Agora ela parece cheia de você.<br />
+<br />
+Cheia das lembranças da tua voz baixa,<br />
+dos teus olhos cansados,<br />
+do teu perfume preso nas minhas roupas por horas.<br />
+<br />
+E eu não quero me livrar disso.<br />
+<br />
+Quero carregar tua presença comigo<br />
+como quem carrega uma relíquia proibida.<br />
+Algo precioso demais<br />
+para ser mostrado ao mundo.<br />
+<br />
+Porque certas formas de amor<br />
+não nasceram para serem compreendidas.<br />
+Só sentidas.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema VIII</h3>
+          <p>
+           Às vezes imagino nós dois<br />
+existindo longe de tudo.<br />
+<br />
+Sem barulho.<br />
+Sem pessoas.<br />
+Sem tempo.<br />
+<br />
+Só o som da chuva batendo nas janelas antigas<br />
+e tua cabeça repousando no meu peito<br />
+enquanto a madrugada envelhece devagar ao nosso redor.<br />
+<br />
+E sinceramente?<br />
+Isso já pareceria eternidade suficiente pra mim.<br />
+<br />
+Porque não preciso de paraísos.<br />
+Não preciso de promessas divinas.<br />
+<br />
+Só preciso da tua presença perto o bastante<br />
+para fazer meu coração desacelerar.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema IX</h3>
+          <p>
+           Você possui aquela beleza melancólica<br />
+que deveria existir apenas em pinturas antigas.<br />
+<br />
+Algo delicado demais para o mundo tocar sem estragar.<br />
+<br />
+E talvez seja por isso<br />
+que existe tanta devoção em mim.<br />
+<br />
+Porque quando amo alguém,<br />
+amo por inteiro.<br />
+Com tudo que tenho.<br />
+Com tudo que sou.<br />
+<br />
+E eu te ofereceria até minhas partes mais sombrias<br />
+se isso significasse continuar ao teu lado.<br />
+          </p>
+        </article>
+
+        <article class="poem-card">
+          <h3>Poema X</h3>
+          <p>
+            Meu amor por você não acontece em voz alta.<br />
+<br />
+Ele vive nos detalhes.<br />
+<br />
+Na forma como penso em você antes de dormir.<br />
+Na maneira como teu nome muda meu humor instantaneamente.<br />
+No ciúme silencioso que sinto<br />
+quando o mundo tem acesso a partes tuas que eu não tenho.<br />
+<br />
+Porque eu queria conhecer tudo.<br />
+<br />
+Teus medos mais profundos.<br />
+Teus pensamentos às três da manhã.<br />
+Teus silêncios.<br />
+Teus desejos escondidos.<br />
+<br />
+Quero amar até as partes tuas<br />
+que ninguém teve paciência para entender.<br />
+<br />
+E quando o resto do mundo cansar,<br />
+quando as pessoas forem embora,<br />
+quando tudo perder a cor…<br />
+<br />
+eu ainda vou estar aqui.<br />
+<br />
+Como sempre estive.<br />
+<br />
+Te olhando<br />
+como se você fosse a única coisa<br />
+que realmente vale a eternidade.<br />
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="request" id="pedido">
+      <div class="request-box">
+        <p class="small-text">agora vem a parte mais importante</p>
+        <h2>Quer namorar comigo?</h2>
+        <p>
+          Depois de tudo isso, eu não queria deixar essa pergunta presa só na minha cabeça.
+          Eu queria te pedir de um jeito meu, simples e verdadeiro.
+        </p>
+
+        <div class="buttons">
+          <a class="btn yes" href="#final-feliz">
+            Sim
+          </a>
+
+          <button class="btn no" type="button">
+            Não
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="happy-ending" id="final-feliz">
+    <div class="happy-box">
+      <h2>Então agora é oficial?</h2>
+      <p>
+        Se você chegou até aqui e escolheu o sim, eu só queria dizer que esse é um dos momentos
+        mais bonitos que eu poderia guardar. Obrigado por existir na minha vida. <br />
+        EU TE AMO <3
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    feito com carinho, coragem e um pouco de vergonha.<br />
+    (me diga sua resposta no instagram askdfajdskf)
+  </footer>
+</body>
+</html>
